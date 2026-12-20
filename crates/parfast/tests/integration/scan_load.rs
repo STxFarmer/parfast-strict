@@ -27,7 +27,7 @@ use std::process::Command;
 use crate::scratch::scratch;
 
 fn parfast(dir: &Path, args: &[&str], load: Option<&str>) -> (i32, String, String) {
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_parfast"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_parfast-strict"));
     cmd.args(args)
         .current_dir(dir)
         .env("NZBFAST_NO_ENRICH", "1");

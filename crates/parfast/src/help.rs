@@ -97,13 +97,13 @@ pub fn help() -> String {
     format!(
         "\
 Usage:
-  parfast -h  : show this help
-  parfast -V  : show version
-  parfast -VV : show version and copyright
+  parfast-strict -h  : show this help
+  parfast-strict -V  : show version
+  parfast-strict -VV : show version and copyright
 
-  parfast c(reate) [options] <PAR2 file> [files] : Create PAR2 files
-  parfast v(erify) [options] <PAR2 file> [files] : Verify files using PAR2 file
-  parfast r(epair) [options] <PAR2 file> [files] : Repair files using PAR2 files
+  parfast-strict c(reate) [options] <PAR2 file> [files] : Create PAR2 files
+  parfast-strict v(erify) [options] <PAR2 file> [files] : Verify files using PAR2 file
+  parfast-strict r(epair) [options] <PAR2 file> [files] : Repair files using PAR2 files
 
 You may also leave out the \"c\", \"v\", and \"r\" commands by using \"par2create\",
 \"par2verify\", or \"par2repair\" instead.
@@ -163,7 +163,7 @@ Options: (create)
              (eg. @filelist.txt, or bare @ to read from stdin)
 
 Example:
-   parfast repair *.par2",
+   parfast-strict repair *.par2",
         n = n,
         leaway = DEFAULT_SKIP_LEAWAY,
         blocks = DEFAULT_BLOCK_COUNT,
@@ -174,11 +174,10 @@ Example:
 
 /// `-V`.
 pub fn version_line() -> String {
-    // "(strict-block-size)" marks this build as the one that carries the
-    // `--strict-block-size` switch, so it can be told from upstream's
-    // parfast of the same version. The number is still the crate's own.
+    // "parfast-strict", not "parfast": the name tells this build from
+    // upstream's, to a person and to a program reading the line.
     format!(
-        "parfast version {} (strict-block-size)",
+        "parfast-strict version {}",
         env!("CARGO_PKG_VERSION")
     )
 }
@@ -203,9 +202,10 @@ pub fn build_line() -> String {
 
 /// `-VV`, appended after the version line.
 pub const COPYRIGHT: &str = "\
-parfast is nzbfast's PAR2 engine wearing par2cmdline's command line.
+parfast-strict is nzbfast's parfast, the PAR2 engine wearing par2cmdline's
+command line, with the --strict-block-size switch added.
 
-parfast comes with ABSOLUTELY NO WARRANTY.
+parfast-strict comes with ABSOLUTELY NO WARRANTY.
 
 This is free software, and you are welcome to redistribute it under the
 terms of the GNU General Public License as published by the Free Software
@@ -287,7 +287,7 @@ mod tests {
     #[test]
     fn the_help_screen_names_parfast_and_not_par2cmdline() {
         let screen = help();
-        assert!(screen.contains("parfast -h"), "the usage lines name us");
+        assert!(screen.contains("parfast-strict -h"), "the usage lines name us");
         assert!(
             !version_line().starts_with("par2cmdline"),
             "the version line must not impersonate the reference - the harness's banner \

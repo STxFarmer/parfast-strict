@@ -85,7 +85,7 @@ fn a_non_utf8_argument_is_refused_not_a_panic() {
     use std::os::unix::ffi::OsStrExt;
     use std::process::{Command, Output};
     let dir = scratch("sweep-non-utf8");
-    let out: Output = Command::new(env!("CARGO_BIN_EXE_parfast"))
+    let out: Output = Command::new(env!("CARGO_BIN_EXE_parfast-strict"))
         .arg("r")
         .arg("set.par2")
         .arg(OsStr::from_bytes(b"caf\xe9.bin"))
@@ -123,7 +123,7 @@ fn an_inherited_ignored_sigint_stays_ignored() {
 
     let dir = scratch("sweep-sig-ign");
     std::fs::write(dir.join("m.bin"), payload(64 * 1024, 11)).unwrap();
-    let made = Command::new(env!("CARGO_BIN_EXE_parfast"))
+    let made = Command::new(env!("CARGO_BIN_EXE_parfast-strict"))
         .args(["c", "-q", "-s4096", "-c1", "set.par2", "m.bin"])
         .current_dir(&*dir)
         .env("NZBFAST_NO_ENRICH", "1")
@@ -131,7 +131,7 @@ fn an_inherited_ignored_sigint_stays_ignored() {
         .expect("fixture create");
     assert!(made.status.success(), "{made:?}");
 
-    let mut cmd = Command::new(env!("CARGO_BIN_EXE_parfast"));
+    let mut cmd = Command::new(env!("CARGO_BIN_EXE_parfast-strict"));
     cmd.args(["v", "-q", "set.par2", "@"])
         .current_dir(&*dir)
         .env("NZBFAST_NO_ENRICH", "1")
@@ -185,7 +185,7 @@ fn a_relative_member_beside_a_set_named_through_a_link() {
     std::os::unix::fs::symlink(dir.join("real"), dir.join("link")).unwrap();
     std::fs::write(dir.join("real").join("a.bin"), payload(16 * 1024, 13)).unwrap();
     let set = dir.join("link").join("p1.par2");
-    let out = Command::new(env!("CARGO_BIN_EXE_parfast"))
+    let out = Command::new(env!("CARGO_BIN_EXE_parfast-strict"))
         .args(["c", "-s4096", "-c1"])
         .arg(&set)
         .arg("a.bin")

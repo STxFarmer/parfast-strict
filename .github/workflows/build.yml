@@ -90,10 +90,10 @@ jobs:
           if [[ -n "${{ matrix.target }}" ]]; then
             rustup target add "${{ matrix.target }}"
             echo "flag=--target ${{ matrix.target }}" >> "$GITHUB_OUTPUT"
-            echo "bin=target/${{ matrix.target }}/release/parfast" >> "$GITHUB_OUTPUT"
+            echo "bin=target/${{ matrix.target }}/release/parfast-strict" >> "$GITHUB_OUTPUT"
           else
             echo "flag=" >> "$GITHUB_OUTPUT"
-            echo "bin=target/release/parfast${{ runner.os == 'Windows' && '.exe' || '' }}" >> "$GITHUB_OUTPUT"
+            echo "bin=target/release/parfast-strict${{ runner.os == 'Windows' && '.exe' || '' }}" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build
@@ -127,7 +127,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory pkg | Out-Null
-          Copy-Item target\release\parfast.exe, LICENSE, COPYRIGHT.md, README.md, README-strict.md pkg\
+          Copy-Item target\release\parfast-strict.exe, LICENSE, COPYRIGHT.md, README.md, README-strict.md pkg\
           Compress-Archive -Path pkg\* -DestinationPath "parfast-strict-${{ steps.label.outputs.label }}-windows-x64.zip"
 
       - name: Package (Linux, macOS)

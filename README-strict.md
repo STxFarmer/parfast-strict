@@ -37,7 +37,9 @@ is also needed (on Windows, the MSYS2 `mingw-w64-x86_64-gcc` package).
 cargo build --release -p parfast
 ```
 
-The binary is `target/release/parfast` (`parfast.exe` on Windows).
+The binary is `target/release/parfast-strict` (`parfast-strict.exe` on
+Windows). It is named differently from upstream's `parfast` so the two
+cannot be mistaken for each other on disk.
 
 Each release carries four archives built by this repository's workflow:
 Windows x64 (`.zip`), Linux x64, macOS Apple Silicon (`macos-arm64`) and
@@ -47,23 +49,23 @@ release notes.
 ## Verify
 
 ```
-parfast --version
+parfast-strict --version
 ```
 
-Expected: `parfast version 1.10.0 (strict-block-size)`. Upstream's parfast
-prints `parfast version 1.10.0`.
+Expected: `parfast-strict version 1.10.0`. Upstream's parfast prints
+`parfast version 1.10.0`.
 
 Make a file of exactly 131,073 bytes, called `over.bin` here.
 
 ```
-parfast c --strict-block-size -s4 -c5 out.par2 over.bin
+parfast-strict c --strict-block-size -s4 -c5 out.par2 over.bin
 ```
 
 Expected: `Block size is too small. It would require 32769blocks.`, exit
 code 3, no files written.
 
 ```
-parfast c --strict-block-size -s105118 -c2 out.par2 over.bin
+parfast-strict c --strict-block-size -s105118 -c2 out.par2 over.bin
 ```
 
 Expected: `Block size must be a multiple of 4.`, exit code 3, no files

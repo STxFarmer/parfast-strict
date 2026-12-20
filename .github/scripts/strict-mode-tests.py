@@ -4,7 +4,7 @@
 Usage: strict-mode-tests.py <path to parfast binary>
 
 Four checks, the same on every platform:
-  0. --version names this build: "(strict-block-size)".
+  0. --version starts with "parfast-strict version".
   1. --strict-block-size refuses a block size that needs 32,769 slices.
   2. --strict-block-size refuses a block size that is not a multiple of 4.
   3. Without the switch the behaviour is upstream's: the block size is
@@ -72,8 +72,8 @@ def main():
 
     # 0. the version line names this build
     p = run(parfast, ["--version"], cwd)
-    if p.returncode != 0 or "(strict-block-size)" not in p.stdout:
-        fail("expected '(strict-block-size)' in the --version line")
+    if p.returncode != 0 or not p.stdout.startswith("parfast-strict version "):
+        fail("expected the --version line to start with 'parfast-strict version '")
     print("  PASS")
 
     # 1. 32,769-slice refusal

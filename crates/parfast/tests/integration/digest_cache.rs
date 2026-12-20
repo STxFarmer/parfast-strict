@@ -15,7 +15,7 @@ use crate::scratch::scratch;
 /// cache floor at zero and the create forced onto the fused single pass
 /// (the 8.86 GB single-file shape the cache exists for).
 fn parfast(home: &Path, args: &[&Path]) -> (i32, String) {
-    let out = Command::new(env!("CARGO_BIN_EXE_parfast"))
+    let out = Command::new(env!("CARGO_BIN_EXE_parfast-strict"))
         .args(args)
         .env("HOME", home)
         .env("LOCALAPPDATA", home)

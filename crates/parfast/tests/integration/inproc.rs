@@ -22,7 +22,7 @@
 //! bottom holds every other module to that.
 //!
 //! Tests that drive the BUILT binary (`Command::new(env!(
-//! "CARGO_BIN_EXE_parfast"))`) need none of this: a child process has
+//! "CARGO_BIN_EXE_parfast-strict"))`) need none of this: a child process has
 //! globals of its own.
 
 use std::sync::{Mutex, MutexGuard};

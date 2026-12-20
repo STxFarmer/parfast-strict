@@ -13,7 +13,7 @@ publish = false
 workspace = true
 
 [[bin]]
-name = "parfast"
+name = "parfast-strict"
 path = "src/main.rs"
 
 [dependencies]

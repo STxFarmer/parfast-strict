@@ -24,7 +24,7 @@ use std::time::{Duration, Instant};
 use crate::scratch::scratch;
 
 fn parfast(dir: &Path, args: &[&str]) -> (i32, String, String) {
-    let out = Command::new(env!("CARGO_BIN_EXE_parfast"))
+    let out = Command::new(env!("CARGO_BIN_EXE_parfast-strict"))
         .args(args)
         .current_dir(dir)
         .env("NZBFAST_NO_ENRICH", "1")
@@ -155,7 +155,7 @@ fn reap(child: &mut Child, after: &str) -> ExitStatus {
 ///   was alive but silent produced no EOF and therefore never reached
 ///   the loud panic the loop already has for a run that ends early.
 fn interrupt_running(dir: &Path, args: &[&str], marker: &str) -> Interrupted {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_parfast"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_parfast-strict"))
         .args(args)
         .current_dir(dir)
         .env("NZBFAST_NO_ENRICH", "1")
@@ -534,7 +534,7 @@ fn interrupt_when(
     env: &[(&str, &str)],
     ready: impl Fn(&Path) -> bool,
 ) -> Interrupted {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_parfast"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_parfast-strict"))
         .args(args)
         .current_dir(dir)
         .env("NZBFAST_NO_ENRICH", "1")
